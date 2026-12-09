@@ -17,12 +17,40 @@ Nhóm chúng em là một startup hướng nghiệp hiện đang có dự địn
   - `processed.csv`: 225 × 163
 
 ## Cấu trúc repo
-| Thư mục / file | Nội dung | Người phụ trách |
-| :---- | :---- | :---- |
-| `01_Data_Cleaning/` | `01_cleaning.ipynb`, `clean.csv`, `cleaning_log.md`: lọc dữ liệu cá nhân, gộp câu hỏi HS/PH, xử lý ô trống | Biện Hà Uyên |
-| `02_Feature_Engineering/` | `02_feature_engineering.ipynb`, `processed.csv`, từ điển biến; `03_eda_hocsinh.ipynb` và các bảng EDA | Phạm Minh Châu |
-| `03_EDA_PhuHuynh/` | `01b_eda_phuhuynh.ipynb` | Biện Hà Uyên |
-| `04_Model/` | `04_model.ipynb`: Model A (Cold leads) vs Model B (Warm leads) | Lương Phương Anh |
-| `05_Visualization/` | `05_viz.ipynb` và các biểu đồ PNG | Ngô Minh Nhi |
-| `06_Slides/` | Slide pitching (.pptx / .pdf) | Ngô Minh Nhi |
-| `Master_Pipeline.ipynb` | Chạy toàn bộ luồng từ | Biện Hà Uyên |
+| Thư mục / file | Đầu vào → Đầu ra | Nội dung | Người phụ trách |
+| :---- | :---- | :---- | :---- |
+| `01_Data_Cleaning/01_cleaning.ipynb` | `survey_raw.csv` (225 × 43, lưu nội bộ) → [`clean.csv`](01_Data_Cleaning/clean.csv) (225 × 25), [`cleaning_log.md`](01_Data_Cleaning/cleaning_log.md) | Bỏ 14 cột định danh / tự luận, gộp 4 cặp câu hỏi HS/PH, xử lý ô trống | Biện Hà Uyên |
+| `02_Feature_Engineering/02_feature_engineering.ipynb` | `../01_Data_Cleaning/clean.csv` (225 × 25) → [`processed.csv`](02_Feature_Engineering/processed.csv) (225 × 163), [`feature_dictionary.csv`](02_Feature_Engineering/feature_dictionary.csv), [`feature_groups.json`](02_Feature_Engineering/feature_groups.json) | Câu nhiều lựa chọn tách thành các cột 0/1; `Y` mã hóa các khoảng giá gói 3 tháng theo thứ tự 0-6; từ điển biến và danh sách biến cho từng mô hình | Phạm Minh Châu |
+| `02_Feature_Engineering/03_eda_hocsinh.ipynb` | `processed.csv`, `feature_dictionary.csv` → `eda_hocsinh.csv`, `eda_crosstab.csv`, `eda_correlation_*.csv`, [`eda_insights.md`](02_Feature_Engineering/eda_insights.md) | Tần suất nhóm HS/SV, crosstab HS vs PH, tương quan Pearson/Spearman | Phạm Minh Châu |
+| `03_EDA_PhuHuynh/01b_eda_phuhuynh.ipynb` | `../02_Feature_Engineering/processed.csv`, `feature_dictionary.csv` → bảng & biểu đồ nhóm PH | EDA riêng 42 phụ huynh: mức lo lắng, người quyết định, chi phí học thêm/tháng | Biện Hà Uyên |
+| `04_Model/04_model.ipynb` | `processed.csv`, `feature_groups.json` → R², MSE, `model_predictions.csv` | Trả lời câu hỏi 3. **Model A** chỉ dùng 11 biến nền (vai trò HS/PH, khối lớp, loại trường, môi trường ĐH mong muốn). **Model B** dùng đúng 11 biến đó và thêm mức giá người trả lời chấp nhận cho một buổi mentor 1-1. Hai mô hình dùng cùng tập train/test 80/20 | Lương Phương Anh |
+| `05_Visualization/05_viz.ipynb` | `processed.csv`, `model_predictions.csv` → biểu đồ PNG | Heatmap tương quan, bar chart HS vs PH, residual plot Model A vs B | Ngô Minh Nhi |
+| `06_Slides/` | - | Slide pitching (.pptx / .pdf) | Ngô Minh Nhi |
+| `Master_Pipeline.ipynb` | `survey_raw.csv` (nội bộ) hoặc `clean.csv` → toàn bộ output ở trên | *(Đang hoàn thiện.)* Gộp các bước theo thứ tự: làm sạch (01) → mã hóa (02) → EDA HS/SV và PH (03, 01b) → mô hình A/B (04) → biểu đồ (05) | Biện Hà Uyên |
+
+## Quy trình xử lý (Data Pipeline)
+1. **Đọc dữ liệu** (Lecture 5): `pd.read_csv()`
+2. **Làm sạch & lọc dữ liệu cá nhân** (Lecture 6): bỏ 14 cột định danh / tự luận, gộp 4 cặp câu hỏi HS-PH, `fillna()`
+3. **Mã hóa biến** (Lecture 6): mã hóa thứ bậc cho `Y` và giá buổi 1-1, `get_dummies()` cho câu một lựa chọn, tách đáp án cho câu nhiều lựa chọn
+4. **Khai phá dữ liệu** (Lecture 7): `value_counts`, `pd.crosstab()`, tương quan Pearson/Spearman
+5. **Mô hình & trực quan hóa** (Lecture 8-9): `train_test_split` 80/20, `LinearRegression`, R² và MSE, biểu đồ bằng Matplotlib/Seaborn
+
+## Cách chạy
+Mở notebook bằng Jupyter hoặc Google Colab và **giữ nguyên cấu trúc thư mục**, vì các notebook đọc file của bước trước qua đường dẫn `../<thư mục>/`. Thứ tự chạy theo notebook:
+
+`01_cleaning` → `02_feature_engineering` → `03_eda_hocsinh` và `01b_eda_phuhuynh` → `04_model` → `05_viz`
+
+Thư viện cần có: `pandas`, `numpy`, `matplotlib`, `seaborn`, `scikit-learn`.
+
+Repo không chứa dữ liệu thô. Vì vậy người ngoài nhóm bắt đầu từ `02_feature_engineering`, dùng file `01_Data_Cleaning/clean.csv` có sẵn trên repo.
+
+## Đạo đức dữ liệu
+- Form có câu không bắt buộc cho phép để lại thông tin liên hệ, và có câu hỏi về người giới thiệu. Hai cột này cùng các cột mốc thời gian, tỉnh thành, tên trường, thành tích, tên trường ĐH mục tiêu và câu tự luận mở **đã bị xóa** ngay ở bước làm sạch.
+- File dữ liệu thô chỉ lưu nội bộ và nộp trực tiếp cho giảng viên. `.gitignore` chặn để file này không bị push lên.
+- Kết quả chỉ báo cáo ở dạng tổng hợp. Mẫu là mẫu thuận tiện, nên kết quả không đại diện cho toàn thị trường.
+
+## Thành viên nhóm
+- Lương Phương Anh
+- Ngô Minh Nhi
+- Phạm Minh Châu
+- Biện Hà Uyên
