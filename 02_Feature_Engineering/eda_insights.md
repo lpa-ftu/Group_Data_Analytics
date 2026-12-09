@@ -1,4 +1,4 @@
-# Kết quả khai phá dữ liệu và hàm ý đối với startup – Phần B
+# Kết quả khai phá dữ liệu và hàm ý đối với startup
 
 Mẫu 225 phản hồi, HS/SV 183 (gộp hai nhãn vai trò HS và HS_SV1), PH 42; tất cả số liệu từ notebook 03. Hai nhóm không phải cặp cha mẹ – con được ghép nối. Chỉ mô tả mẫu, không khẳng định đại diện thị trường.
 
