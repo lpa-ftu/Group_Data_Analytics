@@ -46,11 +46,11 @@ Repo không chứa dữ liệu thô. Vì vậy người ngoài nhóm bắt đầ
 
 ## Đạo đức dữ liệu
 
-- **Thu thập:** Câu hỏi để lại thông tin liên hệ trong form là tùy chọn.
-- **Xử lý:** Nhóm loại thông tin liên hệ và các cột nhận diện trong bước làm sạch, trước khi phân tích.
-- **Lưu trữ và báo cáo:** Nhóm lưu dữ liệu thô nội bộ và trình bày kết quả ở dạng tổng hợp, như số lượng và tỷ lệ phản hồi.
+- **Thu thập:** Người trả lời có thể bỏ qua câu hỏi để lại thông tin liên hệ.
+- **Làm sạch:** Trước khi phân tích, nhóm loại 14 cột, gồm các trường như thông tin liên hệ, tên trường, câu trả lời mở và thành tích. Chi tiết xem trong [Cleaning Log](01_Data_Cleaning/cleaning_log.md).
+- **Lưu trữ và báo cáo:** Nhóm lưu dữ liệu thô nội bộ. Slide trình bày kết quả ở dạng tổng hợp, như số lượng và tỷ lệ phản hồi theo nhóm.
 
-**Giới hạn nghiên cứu:** Khảo sát dùng mẫu thuận tiện nên kết quả chỉ mô tả nhóm đã tham gia.
+**Giới hạn nghiên cứu:** Khảo sát dùng mẫu thuận tiện nên kết quả chỉ mô tả nhóm đã tham gia. Mức sẵn sàng chi trả được ghi nhận từ câu trả lời tự khai.
 
 ## Thành viên nhóm
 - Lương Phương Anh
