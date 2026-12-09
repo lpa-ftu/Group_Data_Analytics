@@ -45,9 +45,12 @@ Thư viện cần có: `pandas`, `numpy`, `matplotlib`, `seaborn`, `scikit-learn
 Repo không chứa dữ liệu thô. Vì vậy người ngoài nhóm bắt đầu từ `02_feature_engineering`, dùng file `01_Data_Cleaning/clean.csv` có sẵn trên repo.
 
 ## Đạo đức dữ liệu
-- Form có câu không bắt buộc cho phép để lại thông tin liên hệ, và có câu hỏi về người giới thiệu. Hai cột này cùng các cột mốc thời gian, tỉnh thành, tên trường, thành tích, tên trường ĐH mục tiêu và câu tự luận mở **đã bị xóa** ngay ở bước làm sạch.
-- File dữ liệu thô chỉ lưu nội bộ và nộp trực tiếp cho giảng viên. `.gitignore` chặn để file này không bị push lên.
-- Kết quả chỉ báo cáo ở dạng tổng hợp. Mẫu là mẫu thuận tiện, nên kết quả không đại diện cho toàn thị trường.
+
+- **Thu thập:** Câu hỏi để lại thông tin liên hệ trong form là tùy chọn.
+- **Xử lý:** Nhóm loại thông tin liên hệ và các cột nhận diện trong bước làm sạch, trước khi phân tích.
+- **Lưu trữ và báo cáo:** Nhóm lưu dữ liệu thô nội bộ và trình bày kết quả ở dạng tổng hợp, như số lượng và tỷ lệ phản hồi.
+
+**Giới hạn nghiên cứu:** Khảo sát dùng mẫu thuận tiện nên kết quả chỉ mô tả nhóm đã tham gia.
 
 ## Thành viên nhóm
 - Lương Phương Anh
