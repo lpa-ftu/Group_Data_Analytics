@@ -1,63 +1,79 @@
-# Bàn giao phần B – Châu
+# Tiền xử lý và khai phá dữ liệu khảo sát hướng nghiệp
 
-## 1. Các tệp kết quả
+Thư mục này thuộc dự án phân tích nhu cầu thị trường và dự báo mức sẵn sàng chi trả cho dịch vụ hướng nghiệp THPT. Hai notebook chuyển dữ liệu khảo sát đã làm sạch sang dạng số, phân tích đặc điểm người trả lời và chuẩn bị dữ liệu cho mô hình dự báo mức chi trả tối đa cho lộ trình hướng nghiệp 3 tháng.
 
-- `02_feature_engineering.ipynb`: đọc, mã hóa và kiểm tra dữ liệu.
-- `processed.csv`: 225 dòng, 163 cột số; gồm biến mục tiêu Y và các cột có thể phục vụ EDA hoặc mô hình.
-- `feature_dictionary.csv`: tên cột, cột nguồn, nhóm biến, ý nghĩa và cách mã hóa.
-- `feature_groups.json`: danh sách nhóm biến để phần C lựa chọn.
-- `03_eda_hocsinh.ipynb`: phân tích học sinh, so sánh học sinh và phụ huynh, tương quan.
-- Các tệp `eda_*.csv` và `eda_insights.md`: số liệu và nhận xét để phần D làm biểu đồ.
+## Dữ liệu và cấu trúc thư mục
 
-Chạy notebook 02 trước, notebook 03 sau. Đặt `clean.csv` của A cạnh notebook 02 hoặc tại `../01_Data_Cleaning/clean.csv`. Cần Python, Pandas và Jupyter/Colab. Bản ZIP bàn giao không chứa dữ liệu đầu vào của A; dùng đúng bản clean.csv nhóm đã chốt. Các tệp kết quả của B được xuất vào thư mục làm việc hiện tại.
+Dữ liệu hiện tại gồm 225 phản hồi: 183 người thuộc nhóm học sinh/sinh viên (HS/SV) và 42 phụ huynh (PH). Nhóm HS/SV gộp hai nhãn vai trò `HS` và `HS_SV1`; cấp học thực tế được xác định từ cột `khoi`, không chỉ từ nhãn vai trò. Sau khi mã hóa, bảng dữ liệu có 225 dòng và 163 cột, bao gồm biến mục tiêu `Y`.
 
-## 2. Phần C – Chọn dữ liệu cho hai mô hình
-
-Theo hướng nhóm thống nhất ngày 09/12, dùng cùng một file `processed.csv`, cùng tập train/test (80/20) và cùng các biến nền. Model A chưa biết mức giá buổi 1-1; Model B đã biết mức giá mà người trả lời cân nhắc chi trả cho buổi này. Hai mô hình chỉ khác đúng một cột `gia_buoi_mentor`. Đây là thông tin khảo sát, không phải giá đã báo cho khách hoặc giao dịch thực tế.
-
-Không đưa chi phí học thêm, câu hỏi riêng HS/PH, đánh giá sự cần thiết của chương trình, phản ứng khi ra mắt hoặc yếu tố do dự vào hai mô hình hiện tại. Các cột này vẫn được giữ để làm EDA và để nhóm có thể thay đổi quyết định về sau.
-
-| Nhóm biến | Ý nghĩa |
+| Tệp | Nội dung |
 |---|---|
-| `baseline_X`, `model_A_X` (11 cột đề xuất) | Vai trò PH hay HS/SV, khối lớp, loại trường và môi trường đại học mong muốn. |
-| `package1_X` (1 cột) | Mức giá người trả lời cân nhắc chi trả cho buổi mentoring 1-1, mã 0–5. |
-| `model_B_X` (12 cột đề xuất) | Tập X của Model A và thêm `package1_X`. |
-| `common_available`, `student_available`, `parent_available`, `cost_available` | Danh sách cột đầy đủ để tra cứu, làm EDA hoặc điều chỉnh sau khi nhóm thống nhất. Không phải danh sách X mặc định. |
-| `cost_optional_X` | Giữ tên khóa cũ để tra cứu các nhóm chi phí đã mã hóa; không thêm vào X của hai mô hình hiện tại. |
-| `target` | Y: mức sẵn sàng chi trả tối đa cho lộ trình 3 tháng, mã 0–6. |
+| [`02_feature_engineering.ipynb`](02_feature_engineering.ipynb) | Mã hóa dữ liệu và kiểm tra kết quả. |
+| [`03_eda_hocsinh.ipynb`](03_eda_hocsinh.ipynb) | Thống kê học sinh, so sánh HS/SV với PH và phân tích tương quan. |
+| [`processed.csv`](processed.csv) | Dữ liệu dạng số dùng cho phân tích và mô hình hóa. |
+| [`feature_dictionary.csv`](feature_dictionary.csv) | Từ điển biến: cột mã hóa, cột nguồn, nhóm, ý nghĩa và phương pháp mã hóa. |
+| [`feature_groups.json`](feature_groups.json) | Danh sách biến theo chức năng và cấu hình đầu vào đề xuất cho hai mô hình. |
+| [`eda_hocsinh.csv`](eda_hocsinh.csv) | Tần suất và tỷ lệ lựa chọn của nhóm HS/SV. |
+| [`eda_crosstab.csv`](eda_crosstab.csv) | Bảng so sánh các câu hỏi chung theo nhóm. |
+| [`eda_correlation_pearson.csv`](eda_correlation_pearson.csv), [`eda_correlation_spearman.csv`](eda_correlation_spearman.csv) | Ma trận tương quan Pearson và Spearman. |
+| [`eda_insights.md`](eda_insights.md) | Kết quả phân tích chính, hàm ý và giới hạn. |
 
-Ví dụ lấy dữ liệu cho C:
+## Cách chạy
 
-```python
-import pandas as pd
-import json
+Yêu cầu: Python 3, Pandas và Jupyter Notebook. Có thể dùng Google Colab với các tệp được đặt theo cùng cấu trúc. Cài thư viện nếu môi trường chưa có:
 
-df = pd.read_csv('processed.csv')
-with open('feature_groups.json', encoding='utf-8') as f:
-    groups = json.load(f)
-
-y = df[groups['target']]
-X_A = df[groups['model_A_X']]
-X_B = df[groups['model_B_X']]
+```bash
+pip install pandas notebook
 ```
 
-Nếu C đã viết code theo hướng cũ, cần bỏ phép cộng `cost_optional_X` vào X và sử dụng danh sách mới. Phanh có thể thay đổi danh sách biến nền, miễn là giữ đúng nguyên tắc trên, không cần mã hóa lại các cột đã có. Tập 11/12 cột là đề xuất để bắt đầu, không phải tập X tối ưu đã được chứng minh. Một cột `vai_tro__ph` phân biệt PH (1) với HS/SV (0). Lớp 10 là nhóm tham chiếu; sinh viên năm nhất chỉ có 4 mẫu nên hệ số riêng cần thận trọng. Với loại trường, nhóm tham chiếu gồm công lập, quốc tế và hỗn hợp (hai nhóm cuối rất ít mẫu). Không thay đổi nhãn gốc trong dữ liệu. Môi trường đại học là câu chọn nhiều phương án nên giữ các cột 0/1 tương ứng. Chỉ chọn X có thể thu thập tại thời điểm dự báo. Không cần thêm biến chỉ để đủ số lượng.
+1. Sử dụng `clean.csv` được tạo từ notebook làm sạch dữ liệu. Notebook mã hóa tìm tệp này tại `../01_Data_Cleaning/clean.csv` hoặc trong thư mục làm việc hiện tại.
+2. Mở `02_feature_engineering.ipynb` trong thư mục này và chạy toàn bộ các ô theo thứ tự. Notebook tạo `processed.csv`, `feature_dictionary.csv` và `feature_groups.json`.
+3. Chạy toàn bộ `03_eda_hocsinh.ipynb` để tạo bốn bảng CSV thống kê và tương quan. Các tệp kết quả được lưu trong thư mục làm việc hiện tại.
 
-Chi phí học thêm chỉ hỏi 42 phụ huynh; 183 HS/SV không được hỏi, không có nghĩa là chi 0 đồng. Dùng các cột chi phí để phân tích riêng PH, không đưa vào hai mô hình hiện tại. Giữ cả cột nhóm chi phí và cờ không áp dụng để tra cứu khi cần.
+Dữ liệu khảo sát thô không được cung cấp trong thư mục này. Chỉ sử dụng dữ liệu được cấp quyền truy cập; không công khai phản hồi từng người khi chưa có quyền chia sẻ.
 
-Y là thang thứ bậc, không phải số tiền; MSE và R² được tính trên mã này. Hồi quy tuyến tính có thể dự báo ngoài 0–6. Hai mức Y cao nhất chỉ có một phản hồi mỗi mức. Hai mô hình chỉ đánh giá giá trị dự báo bổ sung của giá gói 1, không tự động chứng minh có hay không có rò rỉ dữ liệu. Dùng cùng các dòng train/test, tránh lựa chọn X bằng tương quan trên toàn mẫu rồi coi test là độc lập. Không đưa Y vào X. Với dữ liệu ít và nhóm hiếm, kết quả cần diễn giải thận trọng.
+## Phương pháp xử lý
 
-## 3. Phần D – Lấy bảng số liệu
+- Mã hóa thứ bậc (`map`) cho các câu trả lời có thứ tự; `Y` có mã 0–6 và mức giá cân nhắc cho buổi mentoring 1-1 có mã 0–5.
+- Mã hóa phân loại bằng `get_dummies()`. Với câu nhiều lựa chọn, nhận diện nguyên văn phương án trước khi tách và gộp lại theo từng phản hồi để tránh nhầm dấu phẩy trong nội dung đáp án.
+- Phân biệt câu hỏi không áp dụng và câu hỏi chưa trả lời. Các khoảng chi phí học thêm chồng lấn được gộp lại thành nhóm chi phí cao, không quy đổi thành số tiền cụ thể.
+- Kiểm tra số dòng, cột, kiểu dữ liệu và tính hợp lệ của các mã trước khi xuất. Dữ liệu mã hóa giữ nguyên số phản hồi.
+- Thống kê tần suất, tỷ lệ theo nhóm, bảng chéo và tương quan giữa các biến.
 
-- `eda_hocsinh.csv`: số người chọn và tỷ lệ (%) trong nhóm HS/SV theo câu hỏi.
-- `eda_crosstab.csv`: cột `question`, `group`, `option`, `count`, `n_valid`, `pct`; dùng `pct` để so sánh các nhóm 183 HS/SV và 42 PH.
-- `eda_correlation_pearson.csv`: ma trận tương quan để vẽ biểu đồ nhiệt; `eda_correlation_spearman.csv` là kết quả đối chiếu.
-- `eda_insights.md`: nhận xét, hàm ý và giới hạn.
+## Sử dụng dữ liệu cho mô hình
 
-HS/SV là nhóm không phải phụ huynh; không phải tất cả 34 người chọn nhãn HS_SV1 đều đang học đại học. Bảng tỷ lệ giá buổi 1-1 được hiển thị thêm trong notebook 03, không thay đổi cấu trúc CSV bàn giao. Câu hỏi nhiều lựa chọn có tổng tỷ lệ có thể vượt 100%. Đánh giá sự cần thiết của chương trình không đồng nghĩa với ý định mua; mức sẵn sàng chi trả không đồng nghĩa với khả năng tài chính. Không suy rộng kết quả khảo sát thành giá tối ưu hoặc quan hệ nhân quả. Các biểu đồ và chỉ số đánh giá mô hình lấy từ C.
+Hai cấu hình hồi quy đề xuất dùng chung thông tin nền: vai trò người trả lời, khối lớp, loại trường và môi trường đại học mong muốn. Mục tiêu là đánh giá việc bổ sung mức giá cân nhắc cho buổi 1-1 có cải thiện dự báo mức sẵn sàng chi trả cho lộ trình 3 tháng hay không.
 
-## 4. Luồng thực hiện
+| Cấu hình | Biến đầu vào |
+|---|---|
+| Model A – Chưa có thông tin giá buổi 1-1 | `model_A_X`: 11 cột nền đề xuất. |
+| Model B – Có thông tin giá buổi 1-1 | `model_B_X`: 11 cột trên và `gia_buoi_mentor`. |
 
-Đọc và kiểm tra dữ liệu → mã hóa có thứ tự → mã hóa phân loại 0/1 → nhận diện câu nhiều lựa chọn → kiểm tra câu hỏi riêng HS/PH → xuất dữ liệu → thống kê, so sánh theo tỷ lệ và tương quan → bàn giao.
+Cả hai cấu hình không sử dụng chi phí học thêm, câu hỏi riêng của HS/PH, đánh giá sự cần thiết của chương trình, phản ứng khi ra mắt và yếu tố do dự. Những biến này vẫn có trong bảng mã hóa để phục vụ phân tích mô tả. Các khóa `*_available` và `cost_optional_X` trong JSON là danh sách tra cứu, không phải tập X mặc định. `baseline_X` tương ứng với `model_A_X`.
 
-Notebook dùng get_dummies() cho cả câu nhiều lựa chọn theo phân công. Bản cập nhật 09/12 chỉ thay danh sách X và hướng dẫn theo trao đổi nhóm; giữ nguyên cách mã hóa, processed.csv và các bảng EDA. Phần C cần dùng danh sách X mới nếu đã lấy theo hướng cũ. Cần tự chạy lại, đọc và hiểu từng phần trước khi nộp; xác nhận với giảng viên quy định sử dụng AI.
+Ví dụ đọc dữ liệu trong thư mục này:
+
+```python
+import json
+import pandas as pd
+
+df = pd.read_csv("processed.csv")
+with open("feature_groups.json", encoding="utf-8") as f:
+    groups = json.load(f)
+
+y = df[groups["target"]]
+X_A = df[groups["model_A_X"]]
+X_B = df[groups["model_B_X"]]
+```
+
+Tập biến nền là cấu hình đề xuất, không phải kết quả tối ưu hóa. Khi so sánh hai mô hình, cần dùng cùng các dòng huấn luyện/kiểm tra (80/20), cùng phương pháp đánh giá và chỉ thay đổi thông tin giá buổi 1-1. Chỉ sử dụng thông tin có sẵn tại thời điểm dự báo; không chọn biến bằng tương quan trên toàn mẫu rồi coi tập kiểm tra là độc lập.
+
+## Đọc kết quả và lưu ý
+
+- `eda_hocsinh.csv` và `eda_crosstab.csv`: `count` là số người chọn, `n_valid` là số phản hồi hợp lệ của câu hỏi trong nhóm, `pct` là tỷ lệ phần trăm. Câu nhiều lựa chọn có thể có tổng tỷ lệ lớn hơn 100%. Hai nhóm không phải các cặp cha mẹ – con được ghép nối. Bảng giá buổi 1-1 còn được hiển thị trực tiếp trong notebook EDA.
+- `feature_dictionary.csv`: mã 0 tạm thời của một số câu riêng cần đọc cùng các cột `__missing` và `__not_applicable`. Chi phí học thêm chỉ được hỏi 42 PH; 183 HS/SV không được hỏi, không có nghĩa là chi 0 đồng.
+- `Y` là mã khoảng mức sẵn sàng chi trả tối đa, không phải số tiền theo VNĐ; khoảng giá không cách đều. Hồi quy tuyến tính có thể cho dự báo ngoài 0–6. R² và MSE được tính trên mã số này.
+- Nhóm năm nhất chỉ có 4 phản hồi; nhóm trường quốc tế và hỗn hợp có ít mẫu. Trong cấu hình đề xuất, nhóm tham chiếu khối lớp là lớp 10; nhóm tham chiếu loại trường gồm công lập, quốc tế và hỗn hợp. Không diễn giải hệ số như quan hệ nhân quả.
+- Dữ liệu phản ánh mức chi trả tự khai và đánh giá trong khảo sát, không chứng minh hành vi mua, giá bán tối ưu hoặc tính đại diện cho toàn thị trường. Tương quan Pearson và Spearman là phân tích mô tả; tương quan cao không tự chứng minh rò rỉ dữ liệu.
+
+Xem [`eda_insights.md`](eda_insights.md) để biết các kết quả chính của mẫu hiện tại.
