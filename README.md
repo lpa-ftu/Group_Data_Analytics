@@ -37,11 +37,11 @@ Nhóm chúng em là một startup hướng nghiệp hiện đang có dự địn
 
 ## Đạo đức dữ liệu
 
-- **Thu thập:** Người trả lời có thể bỏ qua câu hỏi để lại thông tin liên hệ.
-- **Làm sạch:** Trước khi phân tích, nhóm loại 14 cột, gồm các trường như thông tin liên hệ, tên trường, câu trả lời mở và thành tích. Chi tiết xem trong [Cleaning Log](01_Data_Cleaning/cleaning_log.md).
-- **Lưu trữ và báo cáo:** Nhóm lưu dữ liệu thô nội bộ. Slide trình bày kết quả ở dạng tổng hợp, như số lượng và tỷ lệ phản hồi theo nhóm.
+- **Thu thập và mục đích.** Người trả lời có thể bỏ qua câu hỏi để lại thông tin liên hệ. Nhóm dùng dữ liệu để thực hiện bài tập và nghiên cứu thị trường cho dịch vụ hướng nghiệp.
+- **Làm sạch và quyền truy cập.** Nhóm loại thông tin liên hệ và các cột nhận diện trước khi phân tích. Nhóm giới hạn quyền truy cập dữ liệu thô cho thành viên cần xử lý dữ liệu và giảng viên khi nộp bài. Xem chi tiết bước làm sạch trong [Cleaning Log](01_Data_Cleaning/cleaning_log.md).
+- **Báo cáo và sử dụng mô hình.** Nhóm chỉ công bố số liệu tổng hợp và giữ phản hồi, dự báo từng người trong nội bộ. Mô hình hỗ trợ nghiên cứu thị trường và không được dùng để ấn định giá cho từng khách hàng.
 
-**Giới hạn nghiên cứu:** Khảo sát dùng mẫu thuận tiện nên kết quả chỉ mô tả nhóm đã tham gia. Mức sẵn sàng chi trả được ghi nhận từ câu trả lời tự khai.
+**Giới hạn nghiên cứu.** Khảo sát dùng mẫu thuận tiện nên kết quả chỉ mô tả nhóm đã tham gia. Mức sẵn sàng chi trả được ghi nhận từ câu trả lời tự khai.
 
 ## Thành viên nhóm
 - Lương Phương Anh
