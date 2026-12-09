@@ -35,15 +35,6 @@ Nhóm chúng em là một startup hướng nghiệp hiện đang có dự địn
 4. **Khai phá dữ liệu** (Lecture 7): `value_counts`, `pd.crosstab()`, tương quan Pearson/Spearman
 5. **Mô hình & trực quan hóa** (Lecture 8-9): `train_test_split` 80/20, `LinearRegression`, R² và MSE, biểu đồ bằng Matplotlib/Seaborn
 
-## Cách chạy
-Mở notebook bằng Jupyter hoặc Google Colab và **giữ nguyên cấu trúc thư mục**, vì các notebook đọc file của bước trước qua đường dẫn `../<thư mục>/`. Thứ tự chạy theo notebook:
-
-`01_cleaning` → `02_feature_engineering` → `03_eda_hocsinh` và `01b_eda_phuhuynh` → `04_model` → `05_viz`
-
-Thư viện cần có: `pandas`, `numpy`, `matplotlib`, `seaborn`, `scikit-learn`.
-
-Repo không chứa dữ liệu thô. Vì vậy người ngoài nhóm bắt đầu từ `02_feature_engineering`, dùng file `01_Data_Cleaning/clean.csv` có sẵn trên repo.
-
 ## Đạo đức dữ liệu
 
 - **Thu thập:** Người trả lời có thể bỏ qua câu hỏi để lại thông tin liên hệ.
