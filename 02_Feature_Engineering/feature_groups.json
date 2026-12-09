@@ -2,17 +2,45 @@
   "target": "Y",
   "baseline_X": [
     "vai_tro__ph",
-    "vai_tro__hs_sv1",
     "khoi__11",
     "khoi__12",
     "khoi__sv1",
     "loai_truong__chuyen",
     "loai_truong__tu_thuc",
-    "loai_truong__quoc_te",
-    "loai_truong__hon_hop",
-    "muc_do_can_thiet"
+    "moi_truong__cong_lap",
+    "moi_truong__tu_thuc",
+    "moi_truong__quoc_te",
+    "moi_truong__du_hoc",
+    "moi_truong__chua_quyet"
   ],
   "package1_X": [
+    "gia_buoi_mentor"
+  ],
+  "model_A_X": [
+    "vai_tro__ph",
+    "khoi__11",
+    "khoi__12",
+    "khoi__sv1",
+    "loai_truong__chuyen",
+    "loai_truong__tu_thuc",
+    "moi_truong__cong_lap",
+    "moi_truong__tu_thuc",
+    "moi_truong__quoc_te",
+    "moi_truong__du_hoc",
+    "moi_truong__chua_quyet"
+  ],
+  "model_B_X": [
+    "vai_tro__ph",
+    "khoi__11",
+    "khoi__12",
+    "khoi__sv1",
+    "loai_truong__chuyen",
+    "loai_truong__tu_thuc",
+    "moi_truong__cong_lap",
+    "moi_truong__tu_thuc",
+    "moi_truong__quoc_te",
+    "moi_truong__du_hoc",
+    "moi_truong__chua_quyet",
     "gia_buoi_mentor"
   ],
   "cost_optional_X": [
