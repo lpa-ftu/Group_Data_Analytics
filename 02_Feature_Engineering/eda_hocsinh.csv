@@ -1,0 +1,35 @@
+﻿question,feature,option,count,n_valid,pct
+ap_luc_hs,ap_luc_hs__chon_truong,Không biết chọn trường Đại học nào vừa sức và có cơ hội việc làm tốt,87,183,47.54
+ap_luc_hs,ap_luc_hs__chua_biet_nganh,"Chưa biết mình thích gì, hợp với ngành học nào",74,183,40.44
+ap_luc_hs,ap_luc_hs__diem_so,"Thiếu phương pháp học tập / Áp lực điểm số, thi cử",59,183,32.24
+ap_luc_hs,ap_luc_hs__ho_so,"Không biết nên xây dựng hồ sơ như thế nào (bài thi đánh giá năng lực,...)",54,183,29.51
+ap_luc_hs,ap_luc_hs__dong_luc,Thiếu động lực và mục tiêu học tập rõ ràng,50,183,27.32
+ap_luc_hs,ap_luc_hs__other,Nội dung khác/chưa khớp nhãn,2,183,1.09
+rao_can_hs,rao_can_hs__hieu_nganh,"Không hiểu ngành học thực sự học gì, ra trường làm công việc gì thực tế",85,183,46.45
+rao_can_hs,rao_can_hs__so_sai_nganh,Sợ chọn sai ngành rồi sau này không thể đổi lại được,83,183,45.36
+rao_can_hs,rao_can_hs__canh_tranh,Lo lắng điểm số/hồ sơ của mình không đủ cạnh tranh vào trường muốn học,68,183,37.16
+rao_can_hs,rao_can_hs__nhieu_thong_tin,Bị ngợp/nhiễu bởi quá nhiều thông tin trên mạng,61,183,33.33
+rao_can_hs,rao_can_hs__chon_truong,Không biết chọn trường Đại học nào vừa sức và có cơ hội việc làm tốt,16,183,8.74
+rao_can_hs,rao_can_hs__da_chon,Mình đã chọn được ngành/trường cụ thể,14,183,7.65
+rao_can_hs,rao_can_hs__bat_dong,Bất đồng ý kiến định hướng giữa bản thân và bố mẹ,10,183,5.46
+rao_can_hs,rao_can_hs__other,Nội dung khác/chưa khớp nhãn,0,183,0.0
+nguon_thong_tin_hs,nguon_thong_tin_hs__mang_xa_hoi,"Mạng xã hội (Facebook, TikTok, YouTube, Threads...)",137,183,74.86
+nguon_thong_tin_hs,nguon_thong_tin_hs__website,Cổng thông tin/Website tuyển sinh chính thức của các trường ĐH,99,183,54.1
+nguon_thong_tin_hs,nguon_thong_tin_hs__thay_co,Thầy cô giáo trên trường THPT,97,183,53.01
+nguon_thong_tin_hs,nguon_thong_tin_hs__ban_be,"Anh/chị đi trước, bạn bè xung quanh",89,183,48.63
+nguon_thong_tin_hs,nguon_thong_tin_hs__gia_dinh,"Bố mẹ, người thân trong gia đình",64,183,34.97
+nguon_thong_tin_hs,nguon_thong_tin_hs__workshop,"Các ngày hội tuyển sinh, workshop hướng nghiệp tại trường",22,183,12.02
+nguon_thong_tin_hs,nguon_thong_tin_hs__trung_tam,Tham gia các trung tâm tư vấn / dịch vụ hướng nghiệp,12,183,6.56
+nguon_thong_tin_hs,nguon_thong_tin_hs__other,Nội dung khác/chưa khớp nhãn,2,183,1.09
+nguoi_anh_huong_hs,nguoi_anh_huong_hs__ban_than,Bản thân tự quyết định,144,183,78.69
+nguoi_anh_huong_hs,nguoi_anh_huong_hs__gia_dinh,Bố mẹ / Gia đình,90,183,49.18
+nguoi_anh_huong_hs,nguoi_anh_huong_hs__mentor,Lời khuyên từ người làm trong ngành / Mentor,51,183,27.87
+nguoi_anh_huong_hs,nguoi_anh_huong_hs__thay_co,Thầy cô giáo,37,183,20.22
+nguoi_anh_huong_hs,nguoi_anh_huong_hs__ban_be,Anh chị đi trước / Bạn bè,27,183,14.75
+nguoi_anh_huong_hs,nguoi_anh_huong_hs__other,Nội dung khác/chưa khớp nhãn,0,183,0.0
+tham_gia_hs,tham_gia_hs__chua,Chưa từng tham gia,130,183,71.04
+tham_gia_hs,tham_gia_hs__mien_phi,Đã từng tham gia (Chương trình Miễn phí),47,183,25.68
+tham_gia_hs,tham_gia_hs__tra_phi,Đã từng tham gia (Chương trình Có trả phí),6,183,3.28
+xac_dinh_nganh_hs,1,Chưa chắc chắn,44,183,24.04
+xac_dinh_nganh_hs,2,"Có 2–3 lựa chọn, đang phân vân",99,183,54.1
+xac_dinh_nganh_hs,3,Đã xác định rõ,40,183,21.86

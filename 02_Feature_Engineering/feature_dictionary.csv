@@ -1,0 +1,164 @@
+﻿feature,source,group,meaning,encoding
+Y,gia_lo_trinh,target,0: Sẽ không chi trả cho dịch vụ này; 1: Dưới 1.000.000 VNĐ / lộ trình 3 tháng; 2: 1.000.000 - 3.000.000 VNĐ / lộ trình 3 tháng; 3: 3.000.000 - 5.000.000 VNĐ / lộ trình 3 tháng; 4: 5.000.000 - 7.000.000 VNĐ / lộ trình 3 tháng; 5: 7.000.000 - 10.000.000 VNĐ / lộ trình 3 tháng; 6: Trên 10.000.000 VNĐ / lộ trình 3 tháng,ordinal
+gia_buoi_mentor,gia_buoi_mentor,package1,0: Sẽ không chi trả cho dịch vụ này; 1: Dưới 50.000 VNĐ / buổi; 2: 50.000 - 100.000 VNĐ / buổi; 3: 100.000 - 200.000 VNĐ / buổi; 4: 200.000 - 300.000 VNĐ / buổi; 5: 300.000 - 500.000 VNĐ / buổi,ordinal
+muc_do_can_thiet,muc_do_can_thiet,common,1: 1; 2: 2; 3: 3; 4: 4; 5: 5,ordinal
+xac_dinh_nganh_hs,xac_dinh_nganh_hs,student,"0 = placeholder; 1: Chưa chắc chắn, vẫn đổi ý liên tục; 2: Có 2 - 3 lựa chọn nhưng vẫn đang phân vân; 3: Đã xác định rất rõ ràng 1 nhóm ngành duy nhất",ordinal_with_flags
+xac_dinh_nganh_hs__not_applicable,xac_dinh_nganh_hs,student,Không được hỏi,flag
+xac_dinh_nganh_hs__missing,xac_dinh_nganh_hs,student,Được hỏi nhưng thiếu trả lời,flag
+lo_lang_ph,lo_lang_ph,parent,0 = placeholder; 1: 1; 2: 2; 3: 3; 4: 4; 5: 5,ordinal_with_flags
+lo_lang_ph__not_applicable,lo_lang_ph,parent,Không được hỏi,flag
+lo_lang_ph__missing,lo_lang_ph,parent,Được hỏi nhưng thiếu trả lời,flag
+vai_tro__hs,vai_tro,common,HS,one_hot
+vai_tro__hs_sv1,vai_tro,common,HS_SV1,one_hot
+vai_tro__ph,vai_tro,common,PH,one_hot
+vai_tro__not_applicable,vai_tro,common,Không được hỏi,one_hot
+vai_tro__missing,vai_tro,common,Chưa trả lời,one_hot
+khoi__10,khoi,common,10,one_hot
+khoi__11,khoi,common,11,one_hot
+khoi__12,khoi,common,12,one_hot
+khoi__sv1,khoi,common,Sinh viên năm nhất,one_hot
+khoi__not_applicable,khoi,common,Không được hỏi,one_hot
+khoi__missing,khoi,common,Chưa trả lời,one_hot
+loai_truong__cong_lap,loai_truong,common,Công lập,one_hot
+loai_truong__chuyen,loai_truong,common,Chuyên/Trọng điểm quốc gia,one_hot
+loai_truong__tu_thuc,loai_truong,common,Tư thục,one_hot
+loai_truong__quoc_te,loai_truong,common,Quốc tế,one_hot
+loai_truong__hon_hop,loai_truong,common,"tư thục, quốc tế",one_hot
+loai_truong__not_applicable,loai_truong,common,Không được hỏi,one_hot
+loai_truong__missing,loai_truong,common,Chưa trả lời,one_hot
+chi_phi_hoc_them_thang__duoi_1tr,chi_phi_hoc_them_thang,cost,Dưới 1.000.000 VNĐ / tháng,one_hot
+chi_phi_hoc_them_thang__1_3tr,chi_phi_hoc_them_thang,cost,1.000.000 - 3.000.000 VNĐ / tháng,one_hot
+chi_phi_hoc_them_thang__3_5tr,chi_phi_hoc_them_thang,cost,3.000.000 - 5.000.000 VNĐ / tháng,one_hot
+chi_phi_hoc_them_thang__nhom_cao,chi_phi_hoc_them_thang,cost,5.000.000 - 10.000.000 VNĐ / tháng / Trên 5.000.000 VNĐ / tháng / Trên 10.000.000 VNĐ / tháng,one_hot
+chi_phi_hoc_them_thang__not_applicable,chi_phi_hoc_them_thang,cost,Không được hỏi,one_hot
+chi_phi_hoc_them_thang__missing,chi_phi_hoc_them_thang,cost,Chưa trả lời,one_hot
+tham_gia_hs__chua,tham_gia_hs,student,Chưa từng tham gia,one_hot
+tham_gia_hs__mien_phi,tham_gia_hs,student,Đã từng tham gia (Chương trình Miễn phí),one_hot
+tham_gia_hs__tra_phi,tham_gia_hs,student,Đã từng tham gia (Chương trình Có trả phí),one_hot
+tham_gia_hs__not_applicable,tham_gia_hs,student,Không được hỏi,one_hot
+tham_gia_hs__missing,tham_gia_hs,student,Chưa trả lời,one_hot
+nguoi_quyet_dinh_ph__con,nguoi_quyet_dinh_ph,parent,Con tự quyết định hoàn toàn,one_hot
+nguoi_quyet_dinh_ph__con_chu_dong,nguoi_quyet_dinh_ph,parent,"Con chủ động chọn, bố mẹ góp ý và hỗ trợ",one_hot
+nguoi_quyet_dinh_ph__cung_quyet,nguoi_quyet_dinh_ph,parent,"Bố mẹ và con cùng trao đổi, thống nhất chung",one_hot
+nguoi_quyet_dinh_ph__bo_me,nguoi_quyet_dinh_ph,parent,"Bố mẹ định hướng, cân nhắc nguyện vọng của con",one_hot
+nguoi_quyet_dinh_ph__not_applicable,nguoi_quyet_dinh_ph,parent,Không được hỏi,one_hot
+nguoi_quyet_dinh_ph__missing,nguoi_quyet_dinh_ph,parent,Chưa trả lời,one_hot
+chi_tra_ph__chua,chi_tra_ph,parent,Chưa từng chi trả,one_hot
+chi_tra_ph__da,chi_tra_ph,parent,Đã từng chi trả,one_hot
+chi_tra_ph__khac,chi_tra_ph,parent,Đã từng chi trả cho khóa học/tư vấn khác,one_hot
+chi_tra_ph__not_applicable,chi_tra_ph,parent,Không được hỏi,one_hot
+chi_tra_ph__missing,chi_tra_ph,parent,Chưa trả lời,one_hot
+phan_ung_ra_mat__chua_nhu_cau,phan_ung_ra_mat,common,Chưa có nhu cầu ở thời điểm này,one_hot
+phan_ung_ra_mat__tim_hieu,phan_ung_ra_mat,common,Tìm hiểu thêm thông tin chi tiết để cân nhắc đăng ký,one_hot
+phan_ung_ra_mat__thu_goi1,phan_ung_ra_mat,common,Đăng ký thử 1 buổi trò chuyện ngắn (Gói 1) trước khi cân nhắc gói lớn,one_hot
+phan_ung_ra_mat__trai_nghiem,phan_ung_ra_mat,common,Đăng ký trải nghiệm ngay,one_hot
+phan_ung_ra_mat__not_applicable,phan_ung_ra_mat,common,Không được hỏi,one_hot
+phan_ung_ra_mat__missing,phan_ung_ra_mat,common,Chưa trả lời,one_hot
+hinh_thuc_mentor__hybrid,hinh_thuc_mentor,common,Kết hợp linh hoạt Online & Offline,one_hot
+hinh_thuc_mentor__online,hinh_thuc_mentor,common,Online hoàn toàn (qua Zoom/Google Meet),one_hot
+hinh_thuc_mentor__offline,hinh_thuc_mentor,common,Offline hoàn toàn (Gặp trực tiếp tại không gian làm việc/cà phê),one_hot
+hinh_thuc_mentor__not_applicable,hinh_thuc_mentor,common,Không được hỏi,one_hot
+hinh_thuc_mentor__missing,hinh_thuc_mentor,common,Chưa trả lời,one_hot
+ap_luc_hs__chua_biet_nganh,ap_luc_hs,student,"Chưa biết mình thích gì, hợp với ngành học nào",multi_hot
+ap_luc_hs__chon_truong,ap_luc_hs,student,Không biết chọn trường Đại học nào vừa sức và có cơ hội việc làm tốt,multi_hot
+ap_luc_hs__diem_so,ap_luc_hs,student,"Thiếu phương pháp học tập / Áp lực điểm số, thi cử",multi_hot
+ap_luc_hs__ho_so,ap_luc_hs,student,"Không biết nên xây dựng hồ sơ như thế nào (bài thi đánh giá năng lực,...)",multi_hot
+ap_luc_hs__dong_luc,ap_luc_hs,student,Thiếu động lực và mục tiêu học tập rõ ràng,multi_hot
+ap_luc_hs__other,ap_luc_hs,student,Nội dung khác/chưa khớp nhãn,flag
+ap_luc_hs__not_applicable,ap_luc_hs,student,Không được hỏi,flag
+ap_luc_hs__missing,ap_luc_hs,student,Chưa trả lời,flag
+rao_can_hs__hieu_nganh,rao_can_hs,student,"Không hiểu ngành học thực sự học gì, ra trường làm công việc gì thực tế",multi_hot
+rao_can_hs__nhieu_thong_tin,rao_can_hs,student,Bị ngợp/nhiễu bởi quá nhiều thông tin trên mạng,multi_hot
+rao_can_hs__so_sai_nganh,rao_can_hs,student,Sợ chọn sai ngành rồi sau này không thể đổi lại được,multi_hot
+rao_can_hs__chon_truong,rao_can_hs,student,Không biết chọn trường Đại học nào vừa sức và có cơ hội việc làm tốt,multi_hot
+rao_can_hs__canh_tranh,rao_can_hs,student,Lo lắng điểm số/hồ sơ của mình không đủ cạnh tranh vào trường muốn học,multi_hot
+rao_can_hs__bat_dong,rao_can_hs,student,Bất đồng ý kiến định hướng giữa bản thân và bố mẹ,multi_hot
+rao_can_hs__da_chon,rao_can_hs,student,Mình đã chọn được ngành/trường cụ thể,multi_hot
+rao_can_hs__other,rao_can_hs,student,Nội dung khác/chưa khớp nhãn,flag
+rao_can_hs__not_applicable,rao_can_hs,student,Không được hỏi,flag
+rao_can_hs__missing,rao_can_hs,student,Chưa trả lời,flag
+nguon_thong_tin_hs__thay_co,nguon_thong_tin_hs,student,Thầy cô giáo trên trường THPT,multi_hot
+nguon_thong_tin_hs__gia_dinh,nguon_thong_tin_hs,student,"Bố mẹ, người thân trong gia đình",multi_hot
+nguon_thong_tin_hs__ban_be,nguon_thong_tin_hs,student,"Anh/chị đi trước, bạn bè xung quanh",multi_hot
+nguon_thong_tin_hs__mang_xa_hoi,nguon_thong_tin_hs,student,"Mạng xã hội (Facebook, TikTok, YouTube, Threads...)",multi_hot
+nguon_thong_tin_hs__website,nguon_thong_tin_hs,student,Cổng thông tin/Website tuyển sinh chính thức của các trường ĐH,multi_hot
+nguon_thong_tin_hs__workshop,nguon_thong_tin_hs,student,"Các ngày hội tuyển sinh, workshop hướng nghiệp tại trường",multi_hot
+nguon_thong_tin_hs__trung_tam,nguon_thong_tin_hs,student,Tham gia các trung tâm tư vấn / dịch vụ hướng nghiệp,multi_hot
+nguon_thong_tin_hs__other,nguon_thong_tin_hs,student,Nội dung khác/chưa khớp nhãn,flag
+nguon_thong_tin_hs__not_applicable,nguon_thong_tin_hs,student,Không được hỏi,flag
+nguon_thong_tin_hs__missing,nguon_thong_tin_hs,student,Chưa trả lời,flag
+nguoi_anh_huong_hs__ban_than,nguoi_anh_huong_hs,student,Bản thân tự quyết định,multi_hot
+nguoi_anh_huong_hs__gia_dinh,nguoi_anh_huong_hs,student,Bố mẹ / Gia đình,multi_hot
+nguoi_anh_huong_hs__thay_co,nguoi_anh_huong_hs,student,Thầy cô giáo,multi_hot
+nguoi_anh_huong_hs__ban_be,nguoi_anh_huong_hs,student,Anh chị đi trước / Bạn bè,multi_hot
+nguoi_anh_huong_hs__mentor,nguoi_anh_huong_hs,student,Lời khuyên từ người làm trong ngành / Mentor,multi_hot
+nguoi_anh_huong_hs__other,nguoi_anh_huong_hs,student,Nội dung khác/chưa khớp nhãn,flag
+nguoi_anh_huong_hs__not_applicable,nguoi_anh_huong_hs,student,Không được hỏi,flag
+nguoi_anh_huong_hs__missing,nguoi_anh_huong_hs,student,Chưa trả lời,flag
+moi_lo_ph__khong_phu_hop,moi_lo_ph,parent,Con chọn ngành không phù hợp với năng lực/tính cách thực tế,multi_hot
+moi_lo_ph__doi_huong,moi_lo_ph,parent,"Con thay đổi định hướng giữa chừng, gây lãng phí thời gian và tiền bạc",multi_hot
+moi_lo_ph__viec_lam,moi_lo_ph,parent,"Ngành học ra trường khó tìm việc làm, thu nhập không ổn định",multi_hot
+moi_lo_ph__khong_du_nang_luc,moi_lo_ph,parent,Con không đủ năng lực đỗ vào nguyện vọng mơ ước,multi_hot
+moi_lo_ph__thieu_thong_tin,moi_lo_ph,parent,Bố mẹ không cập nhật đủ thông tin tuyển sinh/thị trường lao động để tư vấn cho con,multi_hot
+moi_lo_ph__chi_phi,moi_lo_ph,parent,Chi phí học tập/định hướng chưa rõ hiệu quả thực tế,multi_hot
+moi_lo_ph__thieu_dinh_huong,moi_lo_ph,parent,"Con thiếu định hướng rõ ràng, dễ dao động theo bạn bè hoặc trào lưu",multi_hot
+moi_lo_ph__khong_phu_hop_hoac_viec_lam,moi_lo_ph,parent,Con chọn ngành không phù hợp năng lực/sở thích hoặc khó xin việc sau này,multi_hot
+moi_lo_ph__thi_cu,moi_lo_ph,parent,Lo lắng áp lực thi cử và điểm chuẩn biến động,multi_hot
+moi_lo_ph__other,moi_lo_ph,parent,Nội dung khác/chưa khớp nhãn,flag
+moi_lo_ph__not_applicable,moi_lo_ph,parent,Không được hỏi,flag
+moi_lo_ph__missing,moi_lo_ph,parent,Chưa trả lời,flag
+hanh_dong_ph__tro_chuyen,hanh_dong_ph,parent,"Chủ động trò chuyện, lắng nghe mong muốn của con",multi_hot
+hanh_dong_ph__hoi_nguoi_quen,hanh_dong_ph,parent,"Nhờ thầy cô, người quen/anh chị có kinh nghiệm tư vấn giúp con",multi_hot
+hanh_dong_ph__workshop,hanh_dong_ph,parent,Cùng con tham gia các Ngày hội tuyển sinh / Workshop hướng nghiệp / Cho con tham gia các buổi tư vấn tuyển sinh / ngày hội hướng nghiệp,multi_hot
+hanh_dong_ph__test,hanh_dong_ph,parent,"Cho con làm các bài test trắc nghiệm tính cách/nghề nghiệp (MBTI, Holland...)",multi_hot
+hanh_dong_ph__trai_nghiem,hanh_dong_ph,parent,"Tạo điều kiện cho con trải nghiệm thực tế (người thật việc thật, tham quan làm việc)",multi_hot
+hanh_dong_ph__tra_phi,hanh_dong_ph,parent,Thuê tư vấn độc lập / Tham gia các khóa học định hướng có trả phí,multi_hot
+hanh_dong_ph__tim_hieu,hanh_dong_ph,parent,"Tìm hiểu thông tin ngành học, điểm chuẩn và xu hướng nghề nghiệp",multi_hot
+hanh_dong_ph__tro_chuyen_va_hoi_nguoi_quen,hanh_dong_ph,parent,"Trò chuyện định hướng cùng con, hỏi thăm kinh nghiệm người quen làm trong ngành",multi_hot
+hanh_dong_ph__other,hanh_dong_ph,parent,Nội dung khác/chưa khớp nhãn,flag
+hanh_dong_ph__not_applicable,hanh_dong_ph,parent,Không được hỏi,flag
+hanh_dong_ph__missing,hanh_dong_ph,parent,Chưa trả lời,flag
+tin_tuong_ph__thu,tin_tuong_ph,parent,Được học thử/trải nghiệm thử trước khi đăng ký chính thức,multi_hot
+tin_tuong_ph__danh_gia,tin_tuong_ph,parent,Phản hồi và đánh giá tích cực từ các phụ huynh khác đã sử dụng / Có đánh giá/phản hồi tích cực từ phụ huynh và học sinh trước đó,multi_hot
+tin_tuong_ph__uy_tin,tin_tuong_ph,parent,"Đội ngũ Mentor/Người dẫn dắt có chuyên môn, hồ sơ minh bạch, uy tín",multi_hot
+tin_tuong_ph__bao_cao,tin_tuong_ph,parent,Có cam kết lộ trình rõ ràng và báo cáo tiến độ định kỳ cho phụ huynh,multi_hot
+tin_tuong_ph__ca_nhan_hoa,tin_tuong_ph,parent,Kế hoạch đồng hành cá nhân hóa theo năng lực và mục tiêu của từng bạn,multi_hot
+tin_tuong_ph__kinh_nghiem_hoac_lo_trinh,tin_tuong_ph,parent,"Mentor có kinh nghiệm thực tế trong ngành hoặc lộ trình đào tạo rõ ràng, minh bạch",multi_hot
+tin_tuong_ph__other,tin_tuong_ph,parent,Nội dung khác/chưa khớp nhãn,flag
+tin_tuong_ph__not_applicable,tin_tuong_ph,parent,Không được hỏi,flag
+tin_tuong_ph__missing,tin_tuong_ph,parent,Chưa trả lời,flag
+do_du__gia_cao,do_du,common,Giá thành còn cao so với ngân sách gia đình,multi_hot
+do_du__bat_dong,do_du,common,Bố mẹ và con chưa đồng thuận về việc thuê tư vấn ngoài,multi_hot
+do_du__uy_tin,do_du,common,"Lo lắng Mentor còn trẻ, thiếu kinh nghiệm/uy tín tư vấn",multi_hot
+do_du__phuong_an_khac,do_du,common,"Đã có phương án định hướng khác (nhờ người thân, thầy cô)",multi_hot
+do_du__hieu_qua,do_du,common,Sợ chương trình không mang lại hiệu quả thực sự như quảng cáo,multi_hot
+do_du__thoi_gian,do_du,common,"Lịch học của học sinh đã quá kín, không sắp xếp được thời gian",multi_hot
+do_du__other,do_du,common,Nội dung khác/chưa khớp nhãn,flag
+do_du__not_applicable,do_du,common,Không được hỏi,flag
+do_du__missing,do_du,common,Chưa trả lời,flag
+chan_dung_mentor__sv,chan_dung_mentor,common,"Sinh viên năm 3 - 4 học ngành/trường đang quan tâm, có thành tích xuất sắc, năng động, gần gũi với học sinh",multi_hot
+chan_dung_mentor__moi_di_lam,chan_dung_mentor,common,"Người mới đi làm 1 - 3 năm trong ngành, nắm rõ thực tế công việc hiện tại",multi_hot
+chan_dung_mentor__chuyen_gia,chan_dung_mentor,common,Chuyên gia / Quản lý nhiều năm kinh nghiệm trong ngành,multi_hot
+chan_dung_mentor__other,chan_dung_mentor,common,Nội dung khác/chưa khớp nhãn,flag
+chan_dung_mentor__not_applicable,chan_dung_mentor,common,Không được hỏi,flag
+chan_dung_mentor__missing,chan_dung_mentor,common,Chưa trả lời,flag
+nhom_nganh__kinh_te,nhom_nganh,common,Kinh tế - Kinh doanh - Tài chính,multi_hot
+nhom_nganh__marketing,nhom_nganh,common,Truyền thông - Marketing - Báo chí,multi_hot
+nhom_nganh__stem,nhom_nganh,common,"STEM (Công nghệ thông tin, Kỹ thuật, Khoa học dữ liệu...)",multi_hot
+nhom_nganh__chua_biet,nhom_nganh,common,Chưa biết / Chưa có định hướng,multi_hot
+nhom_nganh__giao_duc,nhom_nganh,common,Giáo dục / Sư phạm,multi_hot
+nhom_nganh__ngon_ngu,nhom_nganh,common,Ngôn ngữ - Quan hệ quốc tế,multi_hot
+nhom_nganh__suc_khoe,nhom_nganh,common,Y - Dược - Khối ngành Sức khỏe,multi_hot
+nhom_nganh__luat_xa_hoi,nhom_nganh,common,Luật - Xã hội - Nhân văn,multi_hot
+nhom_nganh__nghe_thuat,nhom_nganh,common,Nghệ thuật - Thiết kế - Kiến trúc,multi_hot
+nhom_nganh__other,nhom_nganh,common,Nội dung khác/chưa khớp nhãn,flag
+nhom_nganh__not_applicable,nhom_nganh,common,Không được hỏi,flag
+nhom_nganh__missing,nhom_nganh,common,Chưa trả lời,flag
+moi_truong__cong_lap,moi_truong,common,Đại học công lập trong nước,multi_hot
+moi_truong__tu_thuc,moi_truong,common,Đại học tư thục trong nước,multi_hot
+moi_truong__quoc_te,moi_truong,common,Đại học quốc tế tại Việt Nam,multi_hot
+moi_truong__du_hoc,moi_truong,common,Du học nước ngoài,multi_hot
+moi_truong__chua_quyet,moi_truong,common,Chưa quyết định,multi_hot
+moi_truong__other,moi_truong,common,Nội dung khác/chưa khớp nhãn,flag
+moi_truong__not_applicable,moi_truong,common,Không được hỏi,flag
+moi_truong__missing,moi_truong,common,Chưa trả lời,flag
