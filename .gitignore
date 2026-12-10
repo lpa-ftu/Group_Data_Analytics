@@ -1,0 +1,7 @@
+/master_outputs/
+/raw.csv
+/survey_raw.csv
+/01_Data_Cleaning/raw.csv
+/01_Data_Cleaning/survey_raw.csv
+.ipynb_checkpoints/
+__pycache__/
